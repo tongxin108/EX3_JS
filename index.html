@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Word Scramble Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>Word Scramble Game</h1>
+    <p>Try to guess the word!</p>
+    
+    <div id="scrambledWord"></div>
+    
+    <input type="text" id="guessInput" placeholder="Your guess">
+    <br>
+    <button id="checkAnswer">Check Answer</button>
+    <button id="newWord">New Word</button>
+    
+    <div id="result"></div>
+    <div id="wrongCount">Wrong guesses: 0 / 3</div>
+    
+    <img id="wordImage" src="" alt="Word Image">
+
+    <script>
+        const words = ["Shinchan", "Doraemon", "Luffy", "Pikachu", "Saitama"];
+        
+        const wordImages = {
+            "Shinchan": "assets/shinchan.png",
+            "Doraemon": "assets/Doraemon.png",
+            "Luffy": "assets/luffy.png",
+            "Pikachu": "assets/pikachu.png",
+            "Saitama": "assets/saitama.png"
+        };
+        
+        let currentWord = "";
+        let wrongGuessCount = 0;
+        let gameActive = true;
+
+        function scrambleWord(word) {
+            let scrambled = word.split("");
+            for (let i = scrambled.length - 1; i > 0; i--) {
+                const randomIndex = Math.floor(Math.random() * (i + 1));
+                
+                const temp = scrambled[i];
+                scrambled[i] = scrambled[randomIndex];
+                scrambled[randomIndex] = temp;
+            }
+            return scrambled.join("");
+        }
+        
+        function showAnswer() {
+            const resultDiv = document.getElementById("result");
+            resultDiv.innerHTML = "Out of guesses! The correct word was: " + currentWord;
+            resultDiv.style.color = "orange";
+            gameActive = false;  
+            
+            const img = document.getElementById("wordImage");
+            const imageFile = wordImages[currentWord];
+            if (imageFile) {
+                img.src = imageFile;
+                img.style.display = "block";
+            }
+            
+            document.getElementById("guessInput").disabled = true;
+            document.getElementById("checkAnswer").disabled = true;
+        }
+        
+        function resetWrongCount() {
+            wrongGuessCount = 0;
+            gameActive = true;
+            document.getElementById("wrongCount").innerHTML = "Wrong guesses: 0 / 3";
+            
+            document.getElementById("guessInput").disabled = false;
+            document.getElementById("checkAnswer").disabled = false;
+            document.getElementById("guessInput").value = "";
+        }
+        
+        function updateWrongCountDisplay() {
+            document.getElementById("wrongCount").innerHTML = "Wrong guesses: ${wrongGuessCount} / 3";
+        }
+
+        function newWord() {
+            const randomIndex = Math.floor(Math.random() * words.length);
+            currentWord = words[randomIndex];
+            document.getElementById("scrambledWord").innerText = scrambleWord(currentWord).toLowerCase();
+            
+            document.getElementById("guessInput").value = "";
+            document.getElementById("result").innerHTML = "";
+            
+            document.getElementById("wordImage").style.display = "none";
+            resetWrongCount();
+        }
+        
+  
+        function checkAnswer() {
+            if (!gameActive) {
+                return;
+            }
+
+            const userGuess = document.getElementById("guessInput").value;
+            const resultDiv = document.getElementById("result");
+            
+            if (userGuess.toLowerCase() === currentWord.toLowerCase()) {
+                resultDiv.innerHTML = "Correct! Well Done!";
+                resultDiv.style.color = "green";
+                document.getElementById("guessInput").disabled = true;
+                document.getElementById("checkAnswer").disabled = true;
+                
+                const img = document.getElementById("wordImage");
+                const imageFile = wordImages[currentWord];
+                if (imageFile) {
+                    img.src = imageFile;
+                    img.style.display = "block";
+                }
+            } else {
+                wrongGuessCount++;
+                updateWrongCountDisplay();
+
+                if (wrongGuessCount >= 3) {
+                    showAnswer();  
+                } else {
+                    resultDiv.innerHTML = "Wrong! Try again.";
+                    resultDiv.style.color = "red";
+                    document.getElementById("wordImage").style.display = "none";
+                    document.getElementById("guessInput").value = "";  
+                    document.getElementById("guessInput").focus();
+                }
+            }
+        }
+        
+        document.getElementById("checkAnswer").addEventListener("click", checkAnswer);
+        document.getElementById("newWord").addEventListener("click", newWord);
+        document.getElementById("guessInput").addEventListener("keypress", function(event) {
+            if (event.key === "Enter") {
+                checkAnswer();
+            }
+        });
+
+        newWord();
+    </script>
+</body>
+</html>

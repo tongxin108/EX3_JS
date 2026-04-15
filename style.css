@@ -1,0 +1,67 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 50px;
+            background-color: #d8ecea;
+        }
+        
+        h1 {
+            color: #333;
+        }
+        
+        #scrambledWord {
+            font-size: 40px;
+            font-weight: bold;
+            margin: 30px;
+            padding: 20px;
+            background-color: white;
+            border: 2px solid #8979c9;
+            border-radius: 10px;
+            display: inline-block;
+            letter-spacing: 5px;
+        }
+        
+        input {
+            font-size: 18px;
+            padding: 10px;
+            margin: 10px;
+            width: 200px;
+            border: 2px solid #ccc;
+            border-radius: 5px;
+        }
+        
+        input:focus {
+            background-color: lightyellow;
+        }
+        
+        button {
+            font-size: 18px;
+            padding: 10px 20px;
+            margin: 5px;
+            background-color: #619bc5;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        
+
+        
+        #result {
+            font-size: 20px;
+            margin-top: 20px;
+            font-weight: bold;
+        }
+        
+        #wordImage {
+            display: none;
+            margin: 20px auto;
+            max-width: 300px;
+            border: 2px solid #ccc;
+            border-radius: 10px;
+        }
